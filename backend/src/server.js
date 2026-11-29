@@ -16,6 +16,7 @@ app.use("/device-config", require("./routes/deviceConfig"));
 app.use("/unassigned-tvs", require("./routes/unassignedTVs"));
 app.use("/tv", require("./routes/tv"));
 app.use("/upload", require("./routes/upload"));
+app.use("/dashboard", require("./routes/dashboard"));
 
 const server = http.createServer(app);
 

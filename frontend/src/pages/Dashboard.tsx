@@ -13,6 +13,7 @@ import RecentActivityCard from "../components/dashboard/rightpanel/RecentActivit
 import SystemHealthCard from "../components/dashboard/rightpanel/SystemHealthCard";
 import NetworkStatusCard from "../components/dashboard/rightpanel/NetworkStatusCard";
 import OTAProgressCard from "../components/dashboard/rightpanel/OTAProgressCard";
+import { useDashboard } from "../hooks/useDashboard";
 
 import HotelRoundedIcon from "@mui/icons-material/HotelRounded";
 import TvRoundedIcon from "@mui/icons-material/TvRounded";
@@ -22,6 +23,8 @@ import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 import CloudDoneRoundedIcon from "@mui/icons-material/CloudDoneRounded";
 
 export default function Dashboard() {
+  const stats = useDashboard();
+
   return (
     <>
       <HeroHeader />
@@ -31,7 +34,7 @@ export default function Dashboard() {
         <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2 }}>
           <StatCard
             title="Hotels"
-            value={12}
+            value={stats.hotels}
             icon={<HotelRoundedIcon />}
             color="#2563eb"
           />
@@ -40,7 +43,7 @@ export default function Dashboard() {
         <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2 }}>
           <StatCard
             title="Rooms"
-            value={1248}
+            value={stats.rooms}
             icon={<MeetingRoomRoundedIcon />}
             color="#7c3aed"
           />
@@ -49,7 +52,7 @@ export default function Dashboard() {
         <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2 }}>
           <StatCard
             title="TVs"
-            value={1240}
+            value={stats.devices}
             icon={<TvRoundedIcon />}
             color="#16a34a"
           />
@@ -58,7 +61,7 @@ export default function Dashboard() {
         <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2 }}>
           <StatCard
             title="Occupancy"
-            value="82%"
+            value={`${stats.online}/${stats.devices}`}
             icon={<ApartmentRoundedIcon />}
             color="#f59e0b"
           />
@@ -67,7 +70,7 @@ export default function Dashboard() {
         <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2 }}>
           <StatCard
             title="Alerts"
-            value={5}
+            value={stats.offline}
             icon={<WarningAmberRoundedIcon />}
             color="#dc2626"
           />
