@@ -1,10 +1,7 @@
-import axios from "axios";
-
-export const api = axios.create({
-  baseURL: "http://localhost:3000",
-  timeout: 5000,
-});
+import api from "../api/client";
 
 export const getHotels = () => api.get("/hotels");
+
 export const getDevices = () => api.get("/devices");
-export const createHotel = (data:any) => api.post("/hotels", data);
+
+export const createHotel = (data: any) => api.post("/hotels", data);

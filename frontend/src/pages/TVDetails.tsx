@@ -1,45 +1,118 @@
-import {useParams} from "react-router-dom";
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  Grid,
+  Button,
+  Chip,
+  Stack
+} from "@mui/material";
+import { useParams } from "react-router-dom";
 
-export default function TVDetails(){
+export default function TVDetails() {
+  const { deviceId } = useParams();
 
-    const {deviceId}=useParams();
+  return (
+    <Box>
 
-    return(
+      <Typography variant="h4" fontWeight={700}>
+        TV #{deviceId}
+      </Typography>
 
-        <div style={{padding:30}}>
+      <Typography color="text.secondary" mb={4}>
+        Android TV Management
+      </Typography>
 
-            <h1>TV Management</h1>
+      <Grid container spacing={3}>
 
-            <h2>{deviceId}</h2>
+        <Grid size={{ xs:12, md:4 }}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6">Device</Typography>
 
-            <hr/>
+              <Stack spacing={1} mt={2}>
+                <Typography>Room: 101</Typography>
+                <Typography>IP: 192.168.1.101</Typography>
+                <Typography>Model: TCL 55"</Typography>
+                <Typography>Android 12</Typography>
 
-            <button>General</button>{" "}
-            <button>Remote</button>{" "}
-            <button>Apps</button>{" "}
-            <button>IPTV</button>{" "}
-            <button>WiFi</button>{" "}
-            <button>Branding</button>{" "}
-            <button>Messages</button>{" "}
-            <button>Media</button>{" "}
-            <button>Logs</button>
+                <Chip
+                  color="success"
+                  label="ONLINE"
+                />
+              </Stack>
 
-            <hr/>
+            </CardContent>
+          </Card>
+        </Grid>
 
-            <h3>Status</h3>
+        <Grid size={{ xs:12, md:8 }}>
+          <Card>
+            <CardContent>
 
-            <table border={1} cellPadding={8}>
-                <tbody>
-                    <tr><td>Online</td><td>🟢</td></tr>
-                    <tr><td>Last Seen</td><td>Live</td></tr>
-                    <tr><td>IP</td><td>...</td></tr>
-                    <tr><td>Room</td><td>...</td></tr>
-                    <tr><td>Hotel</td><td>...</td></tr>
-                </tbody>
-            </table>
+              <Typography variant="h6" mb={3}>
+                Remote Actions
+              </Typography>
 
-        </div>
+              <Grid container spacing={2}>
 
-    );
+                <Grid size={{ xs:6, md:3 }}>
+                  <Button fullWidth variant="contained">
+                    Reboot
+                  </Button>
+                </Grid>
 
+                <Grid size={{ xs:6, md:3 }}>
+                  <Button fullWidth variant="contained">
+                    Screenshot
+                  </Button>
+                </Grid>
+
+                <Grid size={{ xs:6, md:3 }}>
+                  <Button fullWidth variant="contained">
+                    Install APK
+                  </Button>
+                </Grid>
+
+                <Grid size={{ xs:6, md:3 }}>
+                  <Button fullWidth variant="contained">
+                    Push Branding
+                  </Button>
+                </Grid>
+
+                <Grid size={{ xs:6, md:3 }}>
+                  <Button fullWidth variant="outlined">
+                    Restart App
+                  </Button>
+                </Grid>
+
+                <Grid size={{ xs:6, md:3 }}>
+                  <Button fullWidth variant="outlined">
+                    OTA Update
+                  </Button>
+                </Grid>
+
+                <Grid size={{ xs:6, md:3 }}>
+                  <Button fullWidth variant="outlined">
+                    View Logs
+                  </Button>
+                </Grid>
+
+                <Grid size={{ xs:6, md:3 }}>
+                  <Button fullWidth variant="outlined">
+                    Open Shell
+                  </Button>
+                </Grid>
+
+              </Grid>
+
+            </CardContent>
+          </Card>
+        </Grid>
+
+      </Grid>
+
+    </Box>
+  );
 }

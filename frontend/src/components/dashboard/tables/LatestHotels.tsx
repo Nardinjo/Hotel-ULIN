@@ -1,3 +1,4 @@
+import { useHotels } from "../../../hooks/useHotels";
 import {
   Card,
   CardContent,
@@ -10,45 +11,8 @@ import {
   Chip
 } from "@mui/material";
 
-const hotels = [
-  {
-    name: "Hotel Ulin",
-    city: "Tirana",
-    rooms: 120,
-    tvs: 120,
-    status: "Online"
-  },
-  {
-    name: "Royal Palace",
-    city: "Durres",
-    rooms: 86,
-    tvs: 86,
-    status: "Online"
-  },
-  {
-    name: "Sea View Resort",
-    city: "Vlore",
-    rooms: 214,
-    tvs: 212,
-    status: "Warning"
-  },
-  {
-    name: "Mountain Hotel",
-    city: "Permet",
-    rooms: 58,
-    tvs: 58,
-    status: "Online"
-  },
-  {
-    name: "Grand Benghazi",
-    city: "Benghazi",
-    rooms: 320,
-    tvs: 318,
-    status: "Offline"
-  }
-];
-
 export default function LatestHotels() {
+  const { hotels } = useHotels();
   return (
     <Card
       sx={{
@@ -73,23 +37,17 @@ export default function LatestHotels() {
           </TableHead>
 
           <TableBody>
-            {hotels.map((hotel) => (
+            {hotels.slice(0,5).map((hotel:any) => (
               <TableRow key={hotel.name}>
                 <TableCell>{hotel.name}</TableCell>
                 <TableCell>{hotel.city}</TableCell>
                 <TableCell align="right">{hotel.rooms}</TableCell>
-                <TableCell align="right">{hotel.tvs}</TableCell>
+                <TableCell align="right">0</TableCell>
                 <TableCell>
                   <Chip
                     size="small"
-                    label={hotel.status}
-                    color={
-                      hotel.status === "Online"
-                        ? "success"
-                        : hotel.status === "Warning"
-                        ? "warning"
-                        : "error"
-                    }
+                    label="Online"
+                    color="success"
                   />
                 </TableCell>
               </TableRow>

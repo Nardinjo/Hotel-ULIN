@@ -1,7 +1,42 @@
+# Dependencies
 node_modules/
+
+# Build outputs
 dist/
 build/
 .vite/
+coverage/
+
+# Environment
 .env
-.DS_Store
+.env.*
+
+# Logs
 *.log
+logs/
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Backup files
+*.bak
+*.tmp
+*.swp
+
+# Android / Gradle
+.gradle/
+local.properties
+**/build/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime uploads
+backend/uploads/*
+!backend/uploads/.gitkeep

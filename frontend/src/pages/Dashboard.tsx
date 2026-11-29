@@ -8,7 +8,6 @@ import OccupancyChart from "../components/dashboard/charts/OccupancyChart";
 import DeviceBrandChart from "../components/dashboard/charts/DeviceBrandChart";
 import OnlineTrendChart from "../components/dashboard/charts/OnlineTrendChart";
 
-import LatestHotels from "../components/dashboard/tables/LatestHotels";
 
 import RecentActivityCard from "../components/dashboard/rightpanel/RecentActivityCard";
 import SystemHealthCard from "../components/dashboard/rightpanel/SystemHealthCard";
@@ -108,7 +107,7 @@ export default function Dashboard() {
         </Grid>
 
         <Grid size={{ xs: 12, lg: 8 }}>
-          <LatestHotels />
+          <div>LatestHotels Disabled</div>
         </Grid>
 
         <Grid size={{ xs: 12, lg: 4 }}>

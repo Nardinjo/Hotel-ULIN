@@ -5,14 +5,17 @@ const cors = require("cors");
 const { Server } = require("socket.io");
 
 const app = express();
+const path = require("path");
 app.use(cors());
 app.use(express.json());
+app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
 app.use("/auth", require("./routes/auth"));
 app.use("/hotels", require("./routes/hotels"));
 app.use("/assign-tv", require("./routes/assignTv"));
 app.use("/device-config", require("./routes/deviceConfig"));
 app.use("/unassigned-tvs", require("./routes/unassignedTVs"));
 app.use("/tv", require("./routes/tv"));
+app.use("/upload", require("./routes/upload"));
 
 const server = http.createServer(app);
 
@@ -26,6 +29,7 @@ const devices = new Map();
 const deviceSockets = new Map();
 
 app.use("/commands", require("./routes/commands")(deviceSockets));
+app.use("/agent", require("./routes/agent")(deviceSockets));
 
 io.on("connection", (socket) => {
 

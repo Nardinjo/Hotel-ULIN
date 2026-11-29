@@ -11,6 +11,12 @@ import HotelTVs from "./pages/HotelTVs";
 import Devices from "./pages/Devices";
 import Rooms from "./pages/Rooms";
 import Settings from "./pages/Settings";
+import Branding from "./pages/Branding";
+import IPTV from "./pages/IPTV";
+import Apps from "./pages/Apps";
+import Messages from "./pages/Messages";
+import OTAUpdates from "./pages/OTAUpdates";
+import Analytics from "./pages/Analytics";
 import TVDetails from "./pages/TVDetails";
 
 export default function App() {
@@ -63,6 +69,13 @@ export default function App() {
                   path="/settings"
                   element={<Settings />}
                 />
+
+                <Route path="/branding" element={<Branding />} />
+                <Route path="/iptv" element={<IPTV />} />
+                <Route path="/apps" element={<Apps />} />
+                <Route path="/messages" element={<Messages />} />
+                <Route path="/ota" element={<OTAUpdates />} />
+                <Route path="/analytics" element={<Analytics />} />
 
                 <Route
                   path="/tv/:deviceId"

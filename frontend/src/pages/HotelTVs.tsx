@@ -1,112 +1,66 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Box, Typography, Grid, Card, CardContent, Chip, Button } from "@mui/material";
 import { useParams } from "react-router-dom";
-import axios from "axios";
+import useTVs from "../hooks/useTVs";
+import AssignRoomDialog from "../components/AssignRoomDialog";
 
 export default function HotelTVs() {
-
   const { id } = useParams();
+  const tvs = useTVs();
+  const [open, setOpen] = useState(false);
 
-  const [devices,setDevices]=useState<any[]>([]);
+  const hotelTVs = tvs.filter((t: any) => Number(t.hotel_id) === Number(id));
 
-  async function load(){
-    const res=await axios.get("http://localhost:3000/devices");
-    setDevices(res.data);
-  }
+  return (
+    <Box>
+      <Box display="flex" justifyContent="space-between" mb={3}>
+        <Typography variant="h4" fontWeight={700}>
+          Hotel TVs
+        </Typography>
 
-  useEffect(()=>{
-    load();
-    const t=setInterval(load,2000);
-    return ()=>clearInterval(t);
-  },[]);
+        <Button
+          variant="contained"
+          onClick={() => setOpen(true)}
+        >
+          Assign TV
+        </Button>
+      </Box>
 
-  async function assign(device:any){
+      <Grid container spacing={3}>
+        {hotelTVs.map((tv: any) => (
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={tv.device_id}>
+            <Card sx={{ borderRadius: 4 }}>
+              <CardContent>
 
-    const roomNumber=prompt("Room Number");
+                <Typography variant="h6">
+                  Room {tv.room ?? "-"}
+                </Typography>
 
-    if(!roomNumber) return;
+                <Typography color="text.secondary">
+                  {tv.ip}
+                </Typography>
 
-    const floor=prompt("Floor","1") || "1";
+                <Typography color="text.secondary" mb={2}>
+                  {tv.device_id}
+                </Typography>
 
-    const roomType=prompt("Room Type","Standard") || "Standard";
+                <Chip
+                  label={tv.online ? "Online" : "Offline"}
+                  color={tv.online ? "success" : "error"}
+                />
 
-    await axios.post("http://localhost:3000/assign-tv",{
+              </CardContent>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
 
-      deviceId:device.deviceId,
-
-      hotelId:id,
-
-      roomNumber,
-
-      floor,
-
-      roomType
-
-    });
-
-    alert("TV Assigned");
-
-    load();
-
-  }
-
-  return(
-
-    <div style={{padding:30}}>
-
-      <h1>Hotel {id}</h1>
-
-      <h2>Online TVs</h2>
-
-      <table border={1} cellPadding={8}>
-
-        <thead>
-
-          <tr>
-
-            <th>Device</th>
-
-            <th>IP</th>
-
-            <th>Current Room</th>
-
-            <th></th>
-
-          </tr>
-
-        </thead>
-
-        <tbody>
-
-          {devices.map((d:any)=>(
-
-            <tr key={d.deviceId}>
-
-              <td>{d.deviceId}</td>
-
-              <td>{d.ip}</td>
-
-              <td>{d.room}</td>
-
-              <td>
-
-                <button onClick={()=>assign(d)}>
-
-                  Assign
-
-                </button>
-
-              </td>
-
-            </tr>
-
-          ))}
-
-        </tbody>
-
-      </table>
-
-    </div>
-
+      <AssignRoomDialog
+        open={open}
+        hotelId={Number(id)}
+        onClose={() => setOpen(false)}
+        onAssigned={() => window.location.reload()}
+      />
+    </Box>
   );
-
 }
